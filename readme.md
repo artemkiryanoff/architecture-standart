@@ -1,0 +1,1 @@
+architecture-standart (9й спринт)
