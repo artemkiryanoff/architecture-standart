@@ -1,0 +1,13 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+title Deposit API – компоненты (доработка)
+
+Component(mail_sender, "Email server", "SMTP", "Every 24h")
+Container_Boundary(api, "Deposit API") {
+  Component(adapter,    "ExcelAdapter", "C# lib", "Парсит XLS")
+  Component(job,        "RatesExportJob", "CRON + Retry + Alerts on error", "CSV + e-mail")
+}
+
+Rel(job,   adapter,    "Reading file")
+Rel(job, mail_sender,  "Send mail daily")
+@enduml
